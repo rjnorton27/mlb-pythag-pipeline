@@ -19,7 +19,7 @@ Requires Python 3.10+ and internet access (the API needs no key).
 
 ```bash
 git clone <this-repo-url> && cd mlb-pythag-pipeline
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate    # Mac/Linux. Windows: python -m venv .venv, then .venv\Scripts\activate
 pip install -r requirements.txt
 
 python run_pipeline.py          # 1. run the pipeline (first run downloads ~12 API responses, then cached in .cache/)
