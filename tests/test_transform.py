@@ -131,3 +131,10 @@ def test_long_and_pivot_shapes():
     assert set(long["kind"]) == {"wins", "expected_wins"} and len(long) == len(df) * 2
     grid = transform.luck_matrix(df)
     assert grid.shape == (2, 3)  # 2 teams x 3 seasons
+
+
+def test_correlation_is_nan_without_variation_or_enough_teams():
+    flat = pd.DataFrame({"actual_pct": [0.5, 0.5, 0.5], "pyth_pct": [0.5, 0.5, 0.5]})
+    assert pd.isna(transform._safe_corr(flat))
+    ok = pd.DataFrame({"actual_pct": [0.4, 0.5, 0.6], "pyth_pct": [0.45, 0.5, 0.55]})
+    assert transform._safe_corr(ok) == pytest.approx(1.0)

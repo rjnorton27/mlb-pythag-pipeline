@@ -99,6 +99,14 @@ def team_summary(df: pd.DataFrame) -> pd.DataFrame:
     return out.round(3)
 
 
+def _safe_corr(x: pd.DataFrame) -> float:
+    """Correlation of actual vs expected win%, or NaN when it is undefined: fewer than
+    3 teams, or no variation in one of the columns (zero std dev makes NumPy warn)."""
+    if len(x) < 3 or x["actual_pct"].nunique() < 2 or x["pyth_pct"].nunique() < 2:
+        return float("nan")
+    return float(x["actual_pct"].corr(x["pyth_pct"]))
+
+
 def season_summary(df: pd.DataFrame) -> pd.DataFrame:
     """One row per season: how well does the formula predict wins?"""
     g = df.groupby("season")
@@ -107,10 +115,7 @@ def season_summary(df: pd.DataFrame) -> pd.DataFrame:
         games=("games", "max"),
         mean_abs_luck=("luck", lambda s: s.abs().mean()),  # lambda inside agg
     )
-    # A correlation over fewer than 3 teams is meaningless (and NumPy warns), so report NaN.
-    corr = g[["actual_pct", "pyth_pct"]].apply(
-        lambda x: x["actual_pct"].corr(x["pyth_pct"]) if len(x) >= 3 else float("nan")
-    )
+    corr = g[["actual_pct", "pyth_pct"]].apply(_safe_corr)
     out["pyth_correlation"] = corr
     out["r_squared"] = out["pyth_correlation"] ** 2
     return out.reset_index().round(3)
