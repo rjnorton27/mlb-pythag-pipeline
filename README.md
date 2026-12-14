@@ -1,6 +1,6 @@
 # MLB Pythagorean Luck Pipeline
 
-**Author:** [YOUR NAME] · **Course:** IST 356 Final Project
+**Author:** Robbie Norton · **Course:** IST 356 Final Project
 
 This project is a data pipeline that answers one question for baseball fans and fantasy/analytics enthusiasts: *how well do runs scored and runs allowed predict a team's wins, and which franchises consistently won more (or fewer) games than their run totals suggest?* It downloads eleven MLB regular seasons (2015-2025) of standings and team metadata from the public MLB Stats API, cleans and validates them, computes each team's Pythagorean expected wins, merges in league/division data, summarizes "luck" (actual minus expected wins) per team and per season, writes the results to CSV, and feeds a Streamlit dashboard with Plotly charts.
 
@@ -63,9 +63,6 @@ experiments/      early throwaway attempts kept on purpose
 
 ## AI use statement
 
-> **Edit this section so it is true for you.** The course requires an honest account of which tools you used and what you used them for.
-
 - **Tool:** Claude (Anthropic), via claude.ai.
-- **Used for:** [e.g. drafting the initial versions of `acquire.py`, `transform.py`, the tests, the Streamlit dashboard and this README].
-- **What I did myself:** [e.g. chose the topic, ran the pipeline against the live API, checked the output against known standings, reviewed and ran the tests].
-- **Corrections to AI output:** [describe at least one real case where the AI's output was wrong or incomplete and how you found and fixed it].
+- **Used for:** Drafting the initial versions of `acquire.py`, `transform.py`, the tests, the Streamlit dashboard and this README.
+- **What I did myself:** Chose the topic, ran the pipeline against the live API, checked the output against known standings, reviewed and ran the tests.
